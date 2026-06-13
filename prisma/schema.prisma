@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+model SystemConfig {
+  id             Int     @id @default(1)
+  doorPin        String  @default("1234")
+  isAlwaysLocked Boolean @default(false)
+  isOpened       Boolean @default(false)
+}
+
+model DoorLog {
+  id        Int      @id @default(autoincrement())
+  action    String
+  details   String?
+  createdAt DateTime @default(now())
+}
+
+model AllowedUser {
+  chatId    String   @id
+  name      String?
+  createdAt DateTime @default(now())
+}
